@@ -6,11 +6,11 @@
 
 ## About Hosting Langflow
 
-This template runs Langflow 1.13.3 with PostgreSQL on Railway, set up the way you'd run it for a team rather than on a laptop.
+This template runs Langflow 1.13.5 with PostgreSQL on Railway, set up the way you'd run it for a team rather than on a laptop.
 
 - **The login is on.** Langflow's own default is auto-login, which means no password: anyone who finds the URL is admin. Here auto-login is off, an `admin` account with a generated password is created on first boot, and public sign-up is closed.
 - **Encryption that works.** The API keys and global variables you store in Langflow are encrypted with `LANGFLOW_SECRET_KEY`, generated in the 43-character format Langflow's encryption needs. Get that format wrong and storing a key fails with "Fernet key must be 32 url-safe base64-encoded bytes".
-- **Pinned version.** The image is `langflowai/langflow:1.13.3`, not `latest`, so a redeploy never upgrades you by surprise. Upgrade by changing the tag (see below).
+- **Pinned version.** The image is `langflowai/langflow:1.13.5`, not `latest`, so a redeploy never upgrades you by surprise. Upgrade by changing the tag (see below).
 - **Nothing lost on redeploy.** Flows, users, messages and run history are in Postgres. Uploaded files and knowledge bases are on a Railway volume.
 
 ## Common Use Cases
@@ -62,6 +62,7 @@ The flow's **Share → API access** panel shows ready-made snippets in Python, J
 - `LANGFLOW_SECRET_KEY`: never change it after the first deploy, or stored keys can't be decrypted.
 - `LANGFLOW_RATE_LIMIT_PER_MINUTE` (default 20): login attempts per minute. Railway's proxy makes every visitor look like the same IP, so this limit is shared by everyone.
 - `LANGFLOW_WORKERS`: add it to run more worker processes on bigger plans.
+- `LANGFLOW_SSRF_ALLOWED_HOSTS`: Langflow blocks requests to private addresses, so an Ollama (or any other service) in the same Railway project is refused until you add its host here, for example `ollama.railway.internal`. Then use `http://ollama.railway.internal:11434` as the Ollama base URL.
 
 **Memory.** Measured on Railway: Langflow idles at about 1.3 GB and Postgres at about 180 MB, more while flows run. Use the Hobby plan or above; it won't fit Trial's 512 MB.
 
